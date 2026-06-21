@@ -161,6 +161,67 @@ html, body {
   padding-top: 8px;
 }
 
+/* 水果进化路径 */
+.evolution {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 16px 14px;
+  box-shadow: var(--shadow);
+}
+
+.evolution__title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wood-dark);
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.evolution__chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.evolution__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.evolution__item canvas {
+  display: block;
+}
+
+.evolution__name {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6a4a2a;
+  line-height: 1;
+}
+
+.evolution__arrow {
+  color: var(--wood);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 1px;
+  align-self: center;
+  transform: translateY(-6px);
+}
+
+@media (max-width: 720px) {
+  .evolution__chain { gap: 1px; }
+  .evolution__arrow { display: none; }
+  .evolution__name { font-size: 9px; }
+}
+
 @media (max-width: 720px) {
   .app__title { font-size: 30px; }
   .app__board {

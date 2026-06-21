@@ -80,6 +80,49 @@ class GameScene extends Phaser.Scene {
 
     // 更新右侧 UI
     this.updateBest();
+    this.renderEvolutionChain();
+  }
+
+  // 渲染水果进化路径（DOM 侧）
+  renderEvolutionChain() {
+    const container = document.getElementById('evolution-chain');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const MAX = 38; // 单个水果最大边长 px
+    FRUITS.forEach((fruit, i) => {
+      const key = `fruit-${i}`;
+      if (!this.textures.exists(key)) return;
+
+      const item = document.createElement('div');
+      item.className = 'evolution__item';
+
+      const canvas = document.createElement('canvas');
+      const src = this.textures.get(key).getSourceImage();
+      // 按最大水果归一化：保证小水果也可见、大水果不溢出
+      const scale = MAX / src.width;
+      canvas.width = src.width * scale;
+      canvas.height = src.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+      item.appendChild(canvas);
+
+      const name = document.createElement('div');
+      name.className = 'evolution__name';
+      name.textContent = fruit.zh;
+      item.appendChild(name);
+
+      container.appendChild(item);
+
+      // 不是最后一个就加箭头
+      if (i < FRUITS.length - 1) {
+        const arrow = document.createElement('div');
+        arrow.className = 'evolution__arrow';
+        arrow.textContent = '→';
+        container.appendChild(arrow);
+      }
+    });
   }
 
   /* ---------- 背景 ---------- */
