@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Suika Game · 西瓜游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">
+        <span class="app__title-emoji">🍉</span>
+        Suika Game
+      </h1>
+      <p class="app__subtitle">合并相同水果，最终合成西瓜！</p>
+    </header>
+
+    <main class="app__board">
+      <aside class="side-panel side-panel--left">
+        <div class="panel-card">
+          <div class="panel-card__label">下一个</div>
+          <div id="next-preview" class="panel-card__preview"></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card__label">提示</div>
+          <ul class="panel-card__tips">
+            <li>移动鼠标 / 手指瞄准</li>
+            <li>点击 / 松手投放</li>
+            <li>不要让水果越过红线</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div id="game-container" class="game-container"></div>
+
+      <aside class="side-panel side-panel--right">
+        <div class="panel-card panel-card--score">
+          <div class="panel-card__label">得分</div>
+          <div id="score" class="panel-card__score">0</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card__label">最佳</div>
+          <div id="best" class="panel-card__best">0</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app__footer">
+      <span>Phaser 3 + Matter.js · 仿 playsuikagame.com 网页版实现</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
